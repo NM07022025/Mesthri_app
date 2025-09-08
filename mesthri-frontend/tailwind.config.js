@@ -1,15 +1,10 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
   content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./src/**/*.{js,jsx,ts,tsx}",
   ],
   theme: {
-    extend: {
-      backgroundImage: {
-        rainbow: "linear-gradient(135deg, #ff7e5f, #feb47b, #86a8e7, #91eae4)",
-      },
-    },
+    extend: {},
   },
   plugins: [],
 }

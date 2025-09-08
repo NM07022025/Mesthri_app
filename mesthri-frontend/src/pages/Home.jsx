@@ -1,42 +1,50 @@
-import { Link } from "react-router-dom";
+import React from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Home() {
+  const navigate = useNavigate();
   return (
-    <div className="min-h-screen bg-rainbow p-8">
-      <div className="max-w-4xl mx-auto text-center">
-        <h1 className="text-white text-4xl md:text-5xl font-extrabold drop-shadow mb-4">
-          Welcome to Mesthri
-        </h1>
-        <p className="text-white/90 mb-10 text-lg">
-          Connect customers with Mestris and Workers. Log in or register to get started.
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Link
-            to="/customer"
-            className="bg-white/90 hover:bg-white text-indigo-700 font-bold py-4 rounded-xl shadow transition"
-          >
-            Customer
-          </Link>
-          <Link
-            to="/mestri"
-            className="bg-white/90 hover:bg-white text-indigo-700 font-bold py-4 rounded-xl shadow transition"
-          >
-            Mestri
-          </Link>
-          <Link
-            to="/worker"
-            className="bg-white/90 hover:bg-white text-indigo-700 font-bold py-4 rounded-xl shadow transition"
-          >
-            Worker
-          </Link>
-          <Link
-            to="/search"
-            className="bg-white/90 hover:bg-white text-indigo-700 font-bold py-4 rounded-xl shadow transition"
-          >
-            Directory
-          </Link>
-        </div>
+    <div className="min-h-screen flex flex-col justify-center items-center bg-blue-50 px-8 py-8 relative">
+      <h2 className="text-4xl font-bold mb-8 text-blue-800 text-center">Home Page</h2>
+      {/* List of services button placed randomly (absolute position) */}
+      <button
+        className="bg-blue-600 text-white font-bold py-3 px-8 rounded-lg shadow text-lg hover:bg-blue-700 transition w-full max-w-md absolute top-24 left-16"
+        style={{ zIndex: 10 }}
+        onClick={() => navigate("/services")}
+      >
+        List of services
+      </button>
+      <div className="flex flex-col gap-6 w-full max-w-md items-center">
+        <button
+          className="bg-blue-600 text-white font-bold py-3 px-8 rounded-lg shadow text-lg hover:bg-blue-700 transition w-full"
+          onClick={() => navigate("/directory")}
+        >
+          View Directory
+        </button>
+        <button
+          className="bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg shadow text-lg hover:bg-blue-700 transition w-full"
+          onClick={() => navigate("/profile")}
+        >
+          View Profile
+        </button>
+        <button
+          className="bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg shadow text-lg hover:bg-blue-700 transition w-full"
+          onClick={() => navigate("/booking-history")}
+        >
+          Booking History
+        </button>
+        <button
+          className="bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg shadow text-lg hover:bg-blue-700 transition w-full"
+          onClick={() => navigate("/scheduled-bookings")}
+        >
+          Scheduled Bookings
+        </button>
+        <button
+          className="bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg shadow text-lg hover:bg-blue-700 transition w-full"
+          onClick={() => navigate("/register")}
+        >
+          Register
+        </button>
       </div>
     </div>
   );
