@@ -13,10 +13,31 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.phone || !form.password) {
-      setError("Please enter phone number and password, and click save");
+      setError("Please provide the login credentials");
       return;
     }
-    navigate("/home");
+
+    try {
+      const response = await fetch('http://localhost:8080/api/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(form),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        // You might want to store the user info in a global state or local storage here
+        navigate("/home");
+      } else {
+        setError(data.error || "Login failed. Please try again.");
+      }
+    } catch (error) {
+      console.error('Error during login:', error);
+      setError("An error occurred. Please try again.");
+    }
   };
 
   return (

@@ -20,7 +20,7 @@ public class SignupUserService {
         System.out.println("Attempting to register user: " + user.getFullName());
         System.out.println("Phone: " + user.getPhone());
         
-        if (signupUserRepository.findByPhone(user.getPhone()) != null) {
+        if (signupUserRepository.findByPhone(user.getPhone()).isPresent()) {
             System.out.println("Phone number already registered: " + user.getPhone());
             throw new RuntimeException("Phone number already registered");
         }

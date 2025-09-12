@@ -1,7 +1,9 @@
 com\config\WebConfig.class
 com\service\SignupUserService.class
+com\controller\LoginController.class
 com\controller\SignupUserController.class
 com\MesthriBackendApplication.class
+com\service\LoginService.class
 com\model\SignupUser.class
 com\config\SecurityConfig.class
 com\repository\SignupUserRepository.class
